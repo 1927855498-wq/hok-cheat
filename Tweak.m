@@ -591,7 +591,7 @@ static void tickFrame(void) {
     } @catch (...) {}
 }
 
-static NSTimeInterval g_lastAtk = 0;
+
 
 @interface Ticker : NSObject
 @end
