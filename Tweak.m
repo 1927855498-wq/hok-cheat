@@ -167,7 +167,8 @@ static MethodInfo *mi_getMain = NULL, *mi_w2s = NULL;
 static MethodInfo *mi_screenW = NULL, *mi_screenH = NULL;
 static MethodInfo *mi_local = NULL, *mi_attack = NULL;
 static BOOL g_esp = YES, g_lockHp = NO, g_aim = NO;
-
+static NSTimeInterval g_lastAtk = 0;
+static void panelRefreshNow(void);
 static BOOL resolveUnity(void) {
     cls_obj = findClassByName("Object");
     cls_v3  = findClassByName("Vector3");
