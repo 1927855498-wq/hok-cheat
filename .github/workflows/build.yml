@@ -1,0 +1,31 @@
+name: build-dylib
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 编译
+        run: |
+          set -e
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          for A in arm64 arm64e; do
+            xcrun --sdk iphoneos clang \
+              -arch $A -target $A-apple-ios15.0 \
+              -isysroot "$SDK" -dynamiclib -fobjc-arc -O2 \
+              -Wl,-undefined,dynamic_lookup \
+              -framework UIKit -framework Foundation -framework QuartzCore \
+              -install_name @executable_path/Frameworks/HoKCheat.dylib \
+              Tweak.m -o HoKCheat-$A.dylib
+          done
+          lipo -create HoKCheat-arm64.dylib HoKCheat-arm64e.dylib -output HoKCheat.dylib
+          lipo -info HoKCheat.dylib
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HoKCheat
+          path: HoKCheat.dylib
