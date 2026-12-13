@@ -500,6 +500,7 @@ static SBOverlay *g_overlay;
     [g setTranslation:CGPointZero inView:self.superview];
 }
 @end
+static void panelRefreshNow(void) { if (g_panel) [g_panel refresh]; }
 
 #pragma mark - 主循环
 
