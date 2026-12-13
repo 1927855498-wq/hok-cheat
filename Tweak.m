@@ -335,7 +335,7 @@ static void scanMetadata(void) {
             }
         }
         g_ready = YES;
-        [g_panel refresh];
+        panelRefreshNow()；
     });
 }
 
